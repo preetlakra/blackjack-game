@@ -1,29 +1,122 @@
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Arial, sans-serif;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     background-image: url("images/table.png");
     background-size: cover;
-    font-weight: bold;
+    background-position: center;
+    background-attachment: fixed;
     color: white;
     text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 20px;
 }
 
+/* ===== Title ===== */
 h1 {
     color: goldenrod;
+    font-size: 64px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(218, 165, 32, 0.6),
+                 0 4px 8px rgba(0, 0, 0, 0.5);
+    animation: glow 2.5s ease-in-out infinite alternate,
+               fadeDown 0.8s ease-out;
 }
 
+/* ===== Message ===== */
 #message-el {
     font-style: italic;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1s ease-out;
 }
 
-button {
-    color: #016f32;
-    width: 150px;
-    background: goldenrod;
-    padding-top: 5px;
-    padding-bottom: 5px;
+/* ===== Cards & Sum (frosted glass panels) ===== */
+#cards-el,
+#sum-el {
+    font-size: 22px;
     font-weight: bold;
+    min-width: 260px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, background 0.25s ease;
+    animation: fadeIn 1.2s ease-out;
+}
+
+#cards-el:hover,
+#sum-el:hover {
+    transform: translateY(-4px) scale(1.03);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== Buttons ===== */
+button {
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: #016f32;
+    background: linear-gradient(145deg, #f5d36b, goldenrod);
     border: none;
-    border-radius: 2px;
-    margin-bottom: 2px;
-    margin-top: 2px;
+    border-radius: 50px;
+    width: 200px;
+    padding: 14px 0;
+    margin: 4px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #9c7412, 0 10px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #9c7412, 0 14px 24px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #9c7412, 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* ===== Animations ===== */
+@keyframes glow {
+    from { text-shadow: 0 0 8px rgba(218, 165, 32, 0.4), 0 4px 8px rgba(0, 0, 0, 0.5); }
+    to   { text-shadow: 0 0 22px rgba(218, 165, 32, 0.9), 0 4px 8px rgba(0, 0, 0, 0.5); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 500px) {
+    h1 { font-size: 44px; }
+    #message-el { font-size: 20px; }
+    #cards-el, #sum-el { min-width: 200px; font-size: 18px; }
 }
