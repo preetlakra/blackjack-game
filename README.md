@@ -55,9 +55,3 @@ Because the game has no build step, you can also just open `index.html` in a bro
 ## Deployment
 
 The site is served with GitHub Pages straight from the repository's files.
-
-## Roadmap
-
-- [ ] Redesign the UI
-- [ ] Add a dealer and betting with chips
-- [ ] Treat Aces as 1 or 11
