@@ -1,0 +1,15 @@
+{
+  "name": "blackjack-game",
+  "description": "A simple browser-based Blackjack game built with vanilla JavaScript.",
+  "private": true,
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "latest"
+  },
+  "devDependencies": {}
+}
